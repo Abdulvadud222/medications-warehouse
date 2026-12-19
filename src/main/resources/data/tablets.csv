@@ -1,0 +1,19 @@
+# Medications Warehouse - tablets
+# Values are separated by ';'. Values containing ';' must be enclosed in double quotes.
+# prescription: yes/no, storage: room/fridge/frozen, dates: yyyy-MM-dd
+id;name;active_ingredient;manufacturer;country;price;quantity;expiry_date;prescription;storage;dosage_mg;tablets_per_pack;coated
+TAB-001;Paracetamol;Paracetamol;Nobel Pharmsanoat;Uzbekistan;2.40;120;2027-05-31;no;room;500;20;no
+TAB-002;Ibuprofen;Ibuprofen;Berlin-Chemie;Germany;3.15;85;2027-09-30;no;room;400;20;yes
+TAB-003;Amoxicillin;Amoxicillin;Sandoz;Austria;6.90;15;2027-01-10;yes;room;500;16;yes
+TAB-004;Metformin;Metformin;Merck;Germany;4.50;60;2028-03-31;yes;room;850;30;yes
+TAB-005;Omeprazole;Omeprazole;Krka;Slovenia;5.20;45;2026-11-30;no;room;20;28;yes
+TAB-006;Cetirizine;Cetirizine;Teva;Israel;2.80;150;2028-06-30;no;room;10;10;yes
+TAB-007;Atorvastatin;Atorvastatin;Pfizer;USA;12.40;35;2027-12-31;yes;room;20;30;yes
+TAB-008;Lisinopril;Lisinopril;Gedeon Richter;Hungary;3.90;8;2027-04-30;yes;room;10;28;no
+TAB-009;Aspirin Cardio;Acetylsalicylic acid;Bayer;Germany;4.75;200;2028-01-31;no;room;100;56;yes
+TAB-010;"Vitamin C 1000; effervescent";Ascorbic acid;Nobel Pharmsanoat;Uzbekistan;1.95;300;2027-02-05;no;room;1000;20;no
+TAB-011;Loratadine;Loratadine;Remedy Group;Uzbekistan;1.60;0;2027-08-31;no;room;10;10;no
+TAB-012;Ciprofloxacin;Ciprofloxacin;Dr. Reddy's;India;4.30;22;2027-07-31;yes;room;500;10;yes
+TAB-013;Levothyroxine;Levothyroxine sodium;Berlin-Chemie;Germany;5.60;40;2027-10-31;yes;room;50;100;no
+TAB-014;Nifedipine;Nifedipine;Polpharma;Poland;3.10;30;2028-04-30;yes;room;10;50;yes
+TAB-015;Diclofenac;Diclofenac sodium;Hemofarm;Serbia;2.70;95;2026-10-15;no;room;50;20;yes

@@ -1,0 +1,3 @@
+id;name;active_ingredient;manufacturer;country;price;quantity;expiry_date;prescription;storage;volume_ml;concentration_mg_per_ml;flavor
+SYR-001;Ambroxol Syrup;Ambroxol;Berlin-Chemie;Germany;3.75;40;2026-12-01;no;room;100;3;Raspberry
+SYR-002;Amoxicillin Suspension;Amoxicillin;Sandoz;Austria;4.95;5;2027-01-15;yes;fridge;60;50;Banana

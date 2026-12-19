@@ -1,0 +1,3 @@
+id;name;active_ingredient;manufacturer;country;price;quantity;expiry_date;prescription;storage;dosage_mg;tablets_per_pack;coated
+TAB-001;Paracetamol;Paracetamol;Nobel;Uzbekistan;2.40;120;2027-05-31;no;room;500;20;no
+tab-001;Copy;Paracetamol;Nobel;Uzbekistan;2.40;1;2027-05-31;no;room;500;20;no

@@ -1,0 +1,10 @@
+# Medications Warehouse - ointments, creams and gels
+id;name;active_ingredient;manufacturer;country;price;quantity;expiry_date;prescription;storage;weight_g;concentration_percent
+OIN-001;Hydrocortisone Cream;Hydrocortisone;Gedeon Richter;Hungary;4.10;25;2028-02-28;no;room;15;1
+OIN-002;Diclofenac Gel;Diclofenac diethylamine;GlaxoSmithKline;United Kingdom;6.50;70;2027-12-31;no;room;50;1.16
+OIN-003;Mupirocin Ointment;Mupirocin;GlaxoSmithKline;United Kingdom;8.90;10;2027-04-30;yes;room;15;2
+OIN-004;Clotrimazole Cream;Clotrimazole;Bayer;Germany;3.20;45;2027-07-31;no;room;20;1
+OIN-005;Zinc Ointment;Zinc oxide;Remedy Group;Uzbekistan;1.10;130;2029-01-31;no;room;25;10
+OIN-006;Betamethasone Cream;Betamethasone;Merck Sharp & Dohme;USA;7.40;5;2027-01-05;yes;room;30;0.05
+OIN-007;Heparin Gel;Heparin sodium;Nizhpharm;Russia;4.60;38;2026-12-15;no;room;50;0.1
+OIN-008;Acyclovir Cream;Acyclovir;Teva;Israel;3.80;27;2027-09-30;no;room;5;5

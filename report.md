@@ -65,3 +65,5 @@ Main decisions:
 ## Stage 5. Development
 
 **Entity.** Abstract `Medication` class with `Tablet`, `Syrup`, `Injection`, `Ointment`. `Manufacturer` is a separate class. The classes follow JavaBeans rules, setters validate values. Some calculated values like price per tablet. Tests check validation, equals/hashCode and serialization.
+
+**DAO.** One CSV file per category, 41 medications in total. `MedicationDao` has `find(criteria)` and `findAll()`. If a file has a mistake, the error says the file, the line and what is wrong, for example `Invalid data in 'tablets.csv', line 5: column 'price': 'abc' is not a decimal number`. `DaoProvider` keeps one DAO per category instead of a static factory. I tested many broken files and a missing file.

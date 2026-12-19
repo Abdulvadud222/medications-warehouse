@@ -1,0 +1,3 @@
+id;name;active_ingredient;manufacturer;country;price;quantity;expiry_date;prescription;storage;volume_ml;ampoules_per_pack;route
+INJ-001;Insulin Glargine;Insulin glargine;Sanofi;France;48.00;8;2027-03-01;yes;fridge;3;5;SC
+INJ-002;Ceftriaxone;Ceftriaxone;Roche;Switzerland;9.80;40;2028-02-29;yes;room;10;1;IV

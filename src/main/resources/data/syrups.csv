@@ -1,0 +1,10 @@
+# Medications Warehouse - syrups
+id;name;active_ingredient;manufacturer;country;price;quantity;expiry_date;prescription;storage;volume_ml;concentration_mg_per_ml;flavor
+SYR-001;Ambroxol Syrup;Ambroxol;Berlin-Chemie;Germany;3.75;40;2027-06-30;no;room;100;3;Raspberry
+SYR-002;Paracetamol Kids;Paracetamol;Nobel Pharmsanoat;Uzbekistan;2.90;75;2027-03-31;no;room;100;24;Strawberry
+SYR-003;Ibuprofen Suspension;Ibuprofen;Reckitt;United Kingdom;5.40;30;2027-11-30;no;room;100;20;Orange
+SYR-004;Lactulose;Lactulose;Abbott;USA;6.80;18;2028-01-31;no;room;200;667;Plain
+SYR-005;Amoxicillin Suspension;Amoxicillin;Sandoz;Austria;4.95;12;2027-01-15;yes;fridge;100;50;Banana
+SYR-006;Cough Relief;Dextromethorphan;Pharmstandard;Russia;3.30;55;2026-12-05;no;room;150;2;Cherry
+SYR-007;Cetirizine Syrup;Cetirizine;Teva;Israel;3.60;40;2027-09-30;no;room;75;1;Banana
+SYR-008;Iron Syrup;Ferrous sulfate;Remedy Group;Uzbekistan;2.50;65;2027-05-31;no;room;150;6.25;Apple

@@ -1,0 +1,13 @@
+# Medications Warehouse - injections
+# route: IV (intravenous), IM (intramuscular), SC (subcutaneous)
+id;name;active_ingredient;manufacturer;country;price;quantity;expiry_date;prescription;storage;volume_ml;ampoules_per_pack;route
+INJ-001;Insulin Glargine;Insulin glargine;Sanofi;France;48.00;8;2027-03-01;yes;fridge;3;5;SC
+INJ-002;Ceftriaxone;Ceftriaxone;Roche;Switzerland;9.80;40;2028-02-29;yes;room;10;1;IV
+INJ-003;Diclofenac Injection;Diclofenac sodium;Hemofarm;Serbia;4.20;60;2027-08-31;yes;room;3;5;IM
+INJ-004;Heparin;Heparin sodium;Pfizer;USA;22.50;14;2027-01-20;yes;room;5;5;IV
+INJ-005;Vitamin B12;Cyanocobalamin;Nobel Pharmsanoat;Uzbekistan;3.40;90;2027-10-31;no;room;1;10;IM
+INJ-006;Adrenaline;Epinephrine;Novartis;Switzerland;7.60;25;2026-09-30;yes;room;1;10;IM
+INJ-007;Insulin Aspart;Insulin aspart;Novo Nordisk;Denmark;39.90;6;2027-06-30;yes;fridge;3;5;SC
+INJ-008;Ondansetron;Ondansetron;GlaxoSmithKline;United Kingdom;11.20;30;2028-05-31;yes;room;2;5;IV
+INJ-009;Influenza Vaccine;Inactivated influenza virus;Sanofi;France;15.00;50;2027-06-30;yes;fridge;1;1;IM
+INJ-010;mRNA Vaccine;Tozinameran;Pfizer;USA;19.50;20;2027-02-28;yes;frozen;2;10;IM

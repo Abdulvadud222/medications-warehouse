@@ -1,0 +1,3 @@
+id;name;active_ingredient;manufacturer;country;price;quantity;expiry_date;prescription;storage;weight_g;concentration_percent
+OIN-001;Hydrocortisone Cream;Hydrocortisone;Gedeon Richter;Hungary;4.10;25;2028-02-28;no;room;15;1
+OIN-002;Diclofenac Gel;Diclofenac diethylamine;GlaxoSmithKline;United Kingdom;6.50;70;2027-12-31;no;room;50;1.16

@@ -1,0 +1,2 @@
+coated;dosage_mg;tablets_per_pack;id;name;active_ingredient;manufacturer;country;price;quantity;expiry_date;prescription;storage;extra_note
+yes;250;10;TAB-777;Reordered;Ingredient;Maker;Uzbekistan;1.00;3;2027-01-01;yes;fridge;ignored column

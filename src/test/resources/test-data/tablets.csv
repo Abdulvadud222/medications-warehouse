@@ -1,0 +1,6 @@
+# test tablets
+id;name;active_ingredient;manufacturer;country;price;quantity;expiry_date;prescription;storage;dosage_mg;tablets_per_pack;coated
+
+TAB-001;Paracetamol;Paracetamol;Nobel Pharmsanoat;Uzbekistan;2.40;120;2027-05-31;no;room;500;20;no
+TAB-002;Amoxicillin;Amoxicillin;Sandoz;Austria;6.90;15;2027-01-10;yes;room;250;16;yes
+TAB-003;"Vitamin C; ""Extra""";Ascorbic acid;Remedy Group;Uzbekistan;1.95;300;2026-11-30;NO;Room;1000;20;False
