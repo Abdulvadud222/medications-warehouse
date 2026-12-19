@@ -63,3 +63,5 @@ Main decisions:
 - Checked exceptions between layers: `DaoException` -> `ServiceException` -> error message for the user.
 
 ## Stage 5. Development
+
+**Entity.** Abstract `Medication` class with `Tablet`, `Syrup`, `Injection`, `Ointment`. `Manufacturer` is a separate class. The classes follow JavaBeans rules, setters validate values. Some calculated values like price per tablet. Tests check validation, equals/hashCode and serialization.
