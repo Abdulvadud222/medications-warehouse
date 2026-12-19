@@ -1,0 +1,14 @@
+# Build output
+target/
+out/
+build/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Runtime logs
+logs/
+*.log
