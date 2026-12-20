@@ -6,7 +6,6 @@ import com.epam.medwarehouse.controller.format.MedicationFormatter;
 import com.epam.medwarehouse.controller.parse.ParsedCommand;
 import com.epam.medwarehouse.service.MedicationService;
 import com.epam.medwarehouse.service.ServiceException;
-import com.epam.medwarehouse.service.sort.SortField;
 import com.epam.medwarehouse.service.sort.SortOrder;
 
 /** {@code list [category|all] [sort=field] [order=asc|desc]}: every medication in the chosen order. */
@@ -16,7 +15,7 @@ final class ListCommand extends AbstractCommand {
     private final MedicationFormatter formatter;
 
     ListCommand(MedicationService service, MedicationFormatter formatter) {
-        super("list", "list [category|all] [sort=" + SortField.keys() + "] [order=asc|desc]",
+        super("list", "list [category|all] [sort=<field>] [order=asc|desc]",
                 "show all medications, sorted in the selected order");
         this.service = service;
         this.formatter = formatter;

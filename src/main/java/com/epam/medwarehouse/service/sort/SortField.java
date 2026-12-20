@@ -41,6 +41,11 @@ public enum SortField {
 
     /** Pipe separated keys for help messages, e.g. {@code category|id|name}. */
     public static String keys() {
-        return EnumLookup.join(SortField.class, SortField::key, "|");
+        return keys("|");
+    }
+
+    /** Keys joined with the given delimiter. */
+    public static String keys(String delimiter) {
+        return EnumLookup.join(SortField.class, SortField::key, delimiter);
     }
 }

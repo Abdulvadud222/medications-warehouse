@@ -1,8 +1,10 @@
 package com.epam.medwarehouse.controller.command;
 
 import com.epam.medwarehouse.controller.Response;
+import com.epam.medwarehouse.controller.argument.Target;
 import com.epam.medwarehouse.controller.format.TextTable;
 import com.epam.medwarehouse.controller.parse.ParsedCommand;
+import com.epam.medwarehouse.service.sort.SortField;
 
 import java.util.Collection;
 import java.util.Objects;
@@ -27,6 +29,8 @@ final class HelpCommand extends AbstractCommand {
         commands.get().forEach(c -> table.addRow(c.usage(), c.description()));
         String nl = System.lineSeparator();
         return Response.ok("Available commands:" + nl + table.render() + nl + nl
+                + "Categories:  " + Target.choices() + nl
+                + "Sort fields: " + SortField.keys(", ") + nl + nl
                 + "Examples:" + nl
                 + "  find tablets ingredient=paracetamol price=;5" + nl
                 + "  find all volume=50;200 rx=no sort=price order=desc" + nl

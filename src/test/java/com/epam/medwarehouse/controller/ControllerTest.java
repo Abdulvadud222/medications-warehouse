@@ -125,6 +125,8 @@ class ControllerTest {
         for (String name : new String[]{"list", "find", "show", "expired", "expiring", "lowstock", "stats", "params", "exit"}) {
             assertTrue(help.contains(name), name);
         }
+        assertTrue(help.contains("list [category|all] [sort=<field>] [order=asc|desc]"), "list usage is shown in full");
+        assertTrue(help.contains("Sort fields: category, id, name, manufacturer, price, quantity, expiry, value"));
     }
 
     @Test
