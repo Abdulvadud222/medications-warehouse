@@ -71,3 +71,5 @@ Main decisions:
 **Service.** `MedicationService` does the search (one or all categories), sorting, expired and expiring medications, low stock and statistics. The current date comes from a `Clock`, so I can test expiry with a fixed date. Sorting has a tie-break by id so the output is always in the same order.
 
 **Controller.** Requests look like `command [category] key=value ...`. Every argument is parsed and validated by a parser object, and a wrong value gets a message that says what is wrong and how to fix it. With `all`, a parameter that belongs only to some categories limits the search to them. If a command name is mistyped, the app suggests the closest one. The controller never throws, every problem becomes an error response.
+
+**View.** `ConsoleView` for typing commands and `BatchView` for running a file. The view checks the input before sending it (length, quotes, etc.). Views get their input and output through the constructor, so I could test them with in-memory streams.
