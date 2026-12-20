@@ -69,3 +69,5 @@ Main decisions:
 **DAO.** One CSV file per category, 41 medications in total. `MedicationDao` has `find(criteria)` and `findAll()`. If a file has a mistake, the error says the file, the line and what is wrong, for example `Invalid data in 'tablets.csv', line 5: column 'price': 'abc' is not a decimal number`. `DaoProvider` keeps one DAO per category instead of a static factory. I tested many broken files and a missing file.
 
 **Service.** `MedicationService` does the search (one or all categories), sorting, expired and expiring medications, low stock and statistics. The current date comes from a `Clock`, so I can test expiry with a fixed date. Sorting has a tie-break by id so the output is always in the same order.
+
+**Controller.** Requests look like `command [category] key=value ...`. Every argument is parsed and validated by a parser object, and a wrong value gets a message that says what is wrong and how to fix it. With `all`, a parameter that belongs only to some categories limits the search to them. If a command name is mistyped, the app suggests the closest one. The controller never throws, every problem becomes an error response.
