@@ -75,3 +75,39 @@ Main decisions:
 **View.** `ConsoleView` for typing commands and `BatchView` for running a file. The view checks the input before sending it (length, quotes, etc.). Views get their input and output through the constructor, so I could test them with in-memory streams.
 
 **Startup.** Reads `app.properties`, creates the layers, sets up logging to a file. Wrong arguments, a wrong config or an unexpected error each print a short message and exit with a different code. If one data file is broken, only that category stops working.
+
+In total there are 328 tests and all of them pass.
+
+## Stage 6. Development completion
+
+All the requirements from stage 1 are done. I also did the extra ideas from the course: no copy-paste factories, reflection config, batch view, view tests and input validation in the view.
+
+What went well: the layers stayed separate and easy to test. Adding a new search parameter is one line plus a small record.
+
+What was hard: generics with the self-typed `Medication` class. A criteria object with a wildcard type could not take a parameter chosen at runtime, so I had to add one checked cast in `addFor`.
+
+What could be added next: changing the stock (receiving and sending goods), batch numbers with different expiry dates, another data source like JSON or a database, and exporting results to a file.
+
+## Stage 7. Presentation
+
+Demo plan: start screen, `list`, `find` with several parameters, `find all volume=50;200`, `show`, `expired` / `lowstock` / `stats`, then some wrong commands to show the error messages, and a broken data file. After that a short walk through the code and the tests.
+
+## Reflection questions
+
+**Why doesn't the first Appliance/Laptop code allow `new Laptop().setCpu("Intel").setPrice(3000)`?**
+The setters from the base class return `Appliance`. After calling one of them, the type is `Appliance` and you cannot call `Laptop` setters anymore, or assign the result to a `Laptop` without a cast. Also `setWeight(float)` doesn't match the `double` field.
+
+**Version 1 vs Version 2?**
+In Version 2 the base class has a type parameter for the subclass, so inherited setters return the subclass and chaining works in any order. I used Version 2, but instead of the unchecked `(SELF) this` cast every subclass has a `self()` method that returns `this`.
+
+**What changes if the data source changes?**
+Only the `dao` package. I would add a new `Source` implementation (for example JSON or JDBC) and choose it in the config. The other layers only use interfaces, so they stay the same.
+
+**What future requirements would change the service layer?**
+Receiving and sending stock, orders and reservations, reorder suggestions, price changes. These would add new methods or new services and write methods in the DAO. Search would stay the same.
+
+**How to avoid copy-paste in the factories and make argument handling OOP?**
+I replaced the factories with constructor injection and one `ApplicationContext`. Each search parameter is described once (key, help text, parser), and validation and help come from that.
+
+**How to test a view whose method returns void?**
+Pass the input and output streams through the constructor, then check what was printed.

@@ -1,0 +1,32 @@
+# Demo script for batch mode:
+#   java -jar target/medications-warehouse-1.0.0.jar --batch commands-demo.txt
+# Blank lines and lines starting with '#' are skipped.
+
+# Browse and sort (UC-2)
+list syrups sort=price order=desc
+
+# Search by several parameters (UC-3, UC-4, UC-5)
+find all ingredient=amoxicillin
+find tablets dosage=100;500 coated=yes rx=yes sort=price
+find all volume=50;200 rx=no
+find injections storage=fridge route=SC
+find all name="vitamin c"
+
+# Details of one product (UC-6)
+show INJ-001
+
+# Expiry and stock control (UC-7, UC-8, UC-9)
+expired
+expiring days=45
+lowstock threshold=8
+stats
+
+# Parameter reference (UC-10)
+params ointments
+
+# Mistakes are explained and the application keeps running (UC-12)
+find syrups dosage=500
+find tablets price=10;5
+fnd all
+
+exit
