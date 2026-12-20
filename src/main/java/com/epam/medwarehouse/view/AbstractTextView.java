@@ -68,8 +68,7 @@ public abstract class AbstractTextView implements View {
     @Override
     public void crash() {
         out.println();
-        out.println("Sorry, something went wrong and the application has to stop.");
-        out.println("The details were written to the log file.");
+        out.println(CRASH_MESSAGE);
     }
 
     protected final PrintStream out() {

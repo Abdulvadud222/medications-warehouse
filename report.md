@@ -73,3 +73,5 @@ Main decisions:
 **Controller.** Requests look like `command [category] key=value ...`. Every argument is parsed and validated by a parser object, and a wrong value gets a message that says what is wrong and how to fix it. With `all`, a parameter that belongs only to some categories limits the search to them. If a command name is mistyped, the app suggests the closest one. The controller never throws, every problem becomes an error response.
 
 **View.** `ConsoleView` for typing commands and `BatchView` for running a file. The view checks the input before sending it (length, quotes, etc.). Views get their input and output through the constructor, so I could test them with in-memory streams.
+
+**Startup.** Reads `app.properties`, creates the layers, sets up logging to a file. Wrong arguments, a wrong config or an unexpected error each print a short message and exit with a different code. If one data file is broken, only that category stops working.
