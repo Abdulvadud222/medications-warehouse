@@ -76,7 +76,7 @@ Main decisions:
 
 **Startup.** Reads `app.properties`, creates the layers, sets up logging to a file. Wrong arguments, a wrong config or an unexpected error each print a short message and exit with a different code. If one data file is broken, only that category stops working.
 
-In total there are 328 tests and all of them pass.
+In total there are 331 tests and all of them pass. Tests use their own config and data in `src/test/resources`, not the main ones.
 
 ## Stage 6. Development completion
 

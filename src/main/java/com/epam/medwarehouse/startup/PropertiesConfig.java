@@ -14,20 +14,18 @@ import com.epam.medwarehouse.view.ApplicationInfo;
 import com.epam.medwarehouse.view.BatchView;
 import com.epam.medwarehouse.view.View;
 
+import com.epam.medwarehouse.util.TextResources;
+
+import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.io.Reader;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.InvalidPathException;
-import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Properties;
 
 /**
@@ -113,25 +111,13 @@ public class PropertiesConfig implements Config {
     }
 
     private static Reader open(String name) throws IOException {
-        Path file = toPath(name);
-        if (file != null && Files.isRegularFile(file)) {
-            return Files.newBufferedReader(file, StandardCharsets.UTF_8);
+        Optional<BufferedReader> exact = TextResources.open(name);
+        if (exact.isPresent()) {
+            return exact.get();
         }
         String resource = name.endsWith(EXTENSION) ? name : name + EXTENSION;
-        InputStream stream = Thread.currentThread().getContextClassLoader().getResourceAsStream(resource);
-        if (stream == null) {
-            throw new ConfigurationException("Configuration '" + name + "' was not found (looked for the file "
-                    + name + " and the classpath resource " + resource + ")");
-        }
-        return new InputStreamReader(stream, StandardCharsets.UTF_8);
-    }
-
-    private static Path toPath(String name) {
-        try {
-            return Path.of(name);
-        } catch (InvalidPathException e) {
-            return null;
-        }
+        return TextResources.open(resource).orElseThrow(() -> new ConfigurationException("Configuration '" + name
+                + "' was not found (looked for the file " + name + " and the classpath resource " + resource + ")"));
     }
 
     /** Typed access to the properties with clear messages for missing or invalid values. */

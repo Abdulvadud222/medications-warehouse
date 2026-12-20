@@ -33,7 +33,7 @@ final class ExpiringCommand extends AbstractCommand {
         int days = command.arguments().get("days", ValueParser.integerBetween(0, MAX_DAYS), DEFAULT_DAYS);
         LocalDate today = service.today();
         String table = formatter.table(service.findExpiringWithin(days),
-                new MedicationFormatter.Column("Status", m -> MedicationFormatter.expiryStatus(m, today)));
+                MedicationFormatter.expiryColumn(today));
         return Response.ok("Medications expiring between " + today + " and " + today.plusDays(days) + ":"
                 + System.lineSeparator() + table);
     }

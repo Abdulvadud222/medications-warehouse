@@ -27,7 +27,7 @@ final class ExpiredCommand extends AbstractCommand {
         requireOnlyArguments(command.arguments(), Set.of());
         LocalDate today = service.today();
         String table = formatter.table(service.findExpired(),
-                new MedicationFormatter.Column("Status", m -> MedicationFormatter.expiryStatus(m, today)));
+                MedicationFormatter.expiryColumn(today));
         return Response.ok("Expired medications on " + today + ":" + System.lineSeparator() + table);
     }
 }

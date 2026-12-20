@@ -55,13 +55,13 @@ class LauncherTest {
     }
 
     @Test
-    void runsTheBundledApplicationInBatchMode() throws IOException {
-        Path file = commands("find all ingredient=paracetamol sort=price\nshow INJ-001\nfind pills\nexit\n");
-        int code = new Launcher(out).run("--batch", file.toString());
+    void runsTheWholeApplicationInBatchMode() throws IOException {
+        Path file = commands("find all ingredient=amoxicillin sort=price\nshow INJ-001\nfind pills\nexit\n");
+        int code = new Launcher(out).run("--config", "test-app", "--batch", file.toString());
         String text = output();
         assertEquals(Launcher.OK, code);
-        assertTrue(text.contains("Medications Warehouse Search System  v1.0.0"));
-        assertTrue(text.contains("Developer: Abdulvadud Akhmadkhanov"));
+        assertTrue(text.contains("Test Warehouse  v9.9.9"));
+        assertTrue(text.contains("Developer: Test Developer <dev@example.com>"));
         assertTrue(text.contains("Available commands:"));
         assertTrue(text.contains("2 medications found"));
         assertTrue(text.contains("Insulin Glargine  [Injection]"));

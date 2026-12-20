@@ -1,6 +1,7 @@
 package com.epam.medwarehouse.service.sort;
 
-import java.util.Arrays;
+import com.epam.medwarehouse.util.EnumLookup;
+
 import java.util.Locale;
 import java.util.Optional;
 
@@ -13,10 +14,6 @@ public enum SortDirection {
     }
 
     public static Optional<SortDirection> fromKey(String key) {
-        if (key == null) {
-            return Optional.empty();
-        }
-        String normalized = key.trim().toLowerCase(Locale.ROOT);
-        return Arrays.stream(values()).filter(direction -> direction.key().equals(normalized)).findFirst();
+        return EnumLookup.find(SortDirection.class, key, SortDirection::key);
     }
 }

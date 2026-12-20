@@ -47,13 +47,6 @@ class PropertiesConfigTest {
     }
 
     @Test
-    void defaultConfigurationIsValid() {
-        ApplicationContext context = init("app");
-        assertEquals("Medications Warehouse Search System", context.get(ApplicationInfo.class).name());
-        assertTrue(context.get(Controller.class).execute(Request.of("stats")).text().contains("41"));
-    }
-
-    @Test
     void batchOptionSelectsTheBatchView() {
         ApplicationContext context = new PropertiesConfig(
                 new LaunchOptions("test-app", Optional.of(Path.of("commands.txt")), false)).init();

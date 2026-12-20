@@ -1,8 +1,6 @@
 package com.epam.medwarehouse.entity;
 
-import java.util.Arrays;
-import java.util.Locale;
-import java.util.stream.Collectors;
+import com.epam.medwarehouse.util.EnumLookup;
 
 /** Temperature regime a medication has to be kept in. */
 public enum StorageCondition {
@@ -32,17 +30,14 @@ public enum StorageCondition {
      * @throws IllegalArgumentException if the text matches no condition
      */
     public static StorageCondition parse(String text) {
-        String normalized = text == null ? "" : text.trim().toLowerCase(Locale.ROOT);
-        return Arrays.stream(values())
-                .filter(condition -> condition.code.equals(normalized))
-                .findFirst()
+        return EnumLookup.find(StorageCondition.class, text, StorageCondition::code)
                 .orElseThrow(() -> new IllegalArgumentException(
                         "unknown storage condition '" + text + "', expected one of: " + codes()));
     }
 
     /** Comma separated list of all codes, handy for error and help messages. */
     public static String codes() {
-        return Arrays.stream(values()).map(StorageCondition::code).collect(Collectors.joining(", "));
+        return EnumLookup.join(StorageCondition.class, StorageCondition::code, ", ");
     }
 
     @Override

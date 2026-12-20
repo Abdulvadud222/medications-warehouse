@@ -139,6 +139,17 @@ public abstract class Medication<SELF extends Medication<SELF>> implements Seria
         return price.multiply(BigDecimal.valueOf(quantity));
     }
 
+    /**
+     * Price of one unit when a package holds {@code units} of them (tablets, ampoules...), or zero
+     * when the package size is not known yet.
+     */
+    protected final BigDecimal pricePerUnit(int units) {
+        if (units <= 0) {
+            return BigDecimal.ZERO.setScale(MONEY_SCALE);
+        }
+        return price.divide(BigDecimal.valueOf(units), MONEY_SCALE, RoundingMode.HALF_UP);
+    }
+
     /** A medication is expired on the day after its expiry date. */
     public final boolean isExpiredOn(LocalDate date) {
         Objects.requireNonNull(date, "date must not be null");

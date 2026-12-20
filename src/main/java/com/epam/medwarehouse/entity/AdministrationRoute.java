@@ -1,8 +1,6 @@
 package com.epam.medwarehouse.entity;
 
-import java.util.Arrays;
-import java.util.Locale;
-import java.util.stream.Collectors;
+import com.epam.medwarehouse.util.EnumLookup;
 
 /** The way an injection is administered. */
 public enum AdministrationRoute {
@@ -32,17 +30,14 @@ public enum AdministrationRoute {
      * @throws IllegalArgumentException if the text matches no route
      */
     public static AdministrationRoute parse(String text) {
-        String normalized = text == null ? "" : text.trim().toLowerCase(Locale.ROOT);
-        return Arrays.stream(values())
-                .filter(route -> route.code.toLowerCase(Locale.ROOT).equals(normalized)
-                        || route.description.equals(normalized))
-                .findFirst()
+        return EnumLookup.find(AdministrationRoute.class, text, AdministrationRoute::code,
+                        AdministrationRoute::description)
                 .orElseThrow(() -> new IllegalArgumentException(
                         "unknown administration route '" + text + "', expected one of: " + codes()));
     }
 
     public static String codes() {
-        return Arrays.stream(values()).map(AdministrationRoute::code).collect(Collectors.joining(", "));
+        return EnumLookup.join(AdministrationRoute.class, AdministrationRoute::code, ", ");
     }
 
     @Override

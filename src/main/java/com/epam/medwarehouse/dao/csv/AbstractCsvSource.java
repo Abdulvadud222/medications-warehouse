@@ -3,14 +3,10 @@ package com.epam.medwarehouse.dao.csv;
 import com.epam.medwarehouse.dao.DaoException;
 import com.epam.medwarehouse.dao.Source;
 
+import com.epam.medwarehouse.util.TextResources;
+
 import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.InvalidPathException;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
@@ -73,7 +69,14 @@ public abstract class AbstractCsvSource<T> implements Source<T> {
 
     @Override
     public final List<T> load() throws DaoException {
-        try (BufferedReader reader = open()) {
+        BufferedReader opened;
+        try {
+            opened = TextResources.open(location).orElseThrow(() -> new DaoException(
+                    "Data file '" + location + "' was not found on disk or on the classpath"));
+        } catch (IOException e) {
+            throw new DaoException("Unable to open data file '" + location + "': " + e.getMessage(), e);
+        }
+        try (BufferedReader reader = opened) {
             return read(reader);
         } catch (IOException e) {
             throw new DaoException("Unable to read data file '" + location + "': " + e.getMessage(), e);
@@ -147,29 +150,5 @@ public abstract class AbstractCsvSource<T> implements Source<T> {
 
     private DaoException error(int lineNumber, String problem) {
         return new DaoException("Invalid data in '" + location + "', line " + lineNumber + ": " + problem);
-    }
-
-    private BufferedReader open() throws DaoException {
-        Path path = toPath(location);
-        try {
-            if (path != null && Files.isRegularFile(path)) {
-                return Files.newBufferedReader(path, StandardCharsets.UTF_8);
-            }
-        } catch (IOException e) {
-            throw new DaoException("Unable to open data file '" + location + "': " + e.getMessage(), e);
-        }
-        InputStream stream = Thread.currentThread().getContextClassLoader().getResourceAsStream(location);
-        if (stream == null) {
-            throw new DaoException("Data file '" + location + "' was not found on disk or on the classpath");
-        }
-        return new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8));
-    }
-
-    private static Path toPath(String location) {
-        try {
-            return Path.of(location);
-        } catch (InvalidPathException e) {
-            return null;
-        }
     }
 }

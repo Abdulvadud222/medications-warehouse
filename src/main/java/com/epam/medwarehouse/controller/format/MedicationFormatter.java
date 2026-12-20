@@ -97,6 +97,11 @@ public final class MedicationFormatter {
         return "Inventory on " + summary.date() + NL + NL + table.render();
     }
 
+    /** Extra column with the expiry status on the given date. */
+    public static Column expiryColumn(LocalDate today) {
+        return new Column("Status", m -> expiryStatus(m, today));
+    }
+
     /** Human readable expiry status, e.g. {@code expires in 12 days} or {@code EXPIRED 3 days ago}. */
     public static String expiryStatus(Medication<?> m, LocalDate today) {
         long days = m.daysUntilExpiry(today);

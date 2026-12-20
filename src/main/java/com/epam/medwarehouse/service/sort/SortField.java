@@ -2,11 +2,10 @@ package com.epam.medwarehouse.service.sort;
 
 import com.epam.medwarehouse.entity.Medication;
 
-import java.util.Arrays;
+import com.epam.medwarehouse.util.EnumLookup;
+
 import java.util.Comparator;
-import java.util.Locale;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 /** Property a list of medications can be sorted by. */
 public enum SortField {
@@ -37,15 +36,11 @@ public enum SortField {
     }
 
     public static Optional<SortField> fromKey(String key) {
-        if (key == null) {
-            return Optional.empty();
-        }
-        String normalized = key.trim().toLowerCase(Locale.ROOT);
-        return Arrays.stream(values()).filter(field -> field.key.equals(normalized)).findFirst();
+        return EnumLookup.find(SortField.class, key, SortField::key);
     }
 
     /** Pipe separated keys for help messages, e.g. {@code category|id|name}. */
     public static String keys() {
-        return Arrays.stream(values()).map(SortField::key).collect(Collectors.joining("|"));
+        return EnumLookup.join(SortField.class, SortField::key, "|");
     }
 }

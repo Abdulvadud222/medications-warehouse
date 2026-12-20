@@ -2,7 +2,6 @@ package com.epam.medwarehouse.entity;
 
 import java.io.Serial;
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.util.Objects;
 import java.util.StringJoiner;
 
@@ -65,10 +64,7 @@ public class Tablet extends Medication<Tablet> {
 
     /** Price of a single tablet, or zero when the pack size is not set. */
     public BigDecimal getPricePerTablet() {
-        if (tabletsPerPack == 0) {
-            return BigDecimal.ZERO.setScale(MONEY_SCALE);
-        }
-        return getPrice().divide(BigDecimal.valueOf(tabletsPerPack), MONEY_SCALE, RoundingMode.HALF_UP);
+        return pricePerUnit(tabletsPerPack);
     }
 
     @Override

@@ -22,7 +22,9 @@ public final class Main {
     }
 
     public static void main(String[] args) {
-        LoggingInitializer.init(LOG_FILE);
+        if (!LoggingInitializer.init(LOG_FILE)) {
+            System.err.println("Warning: the log file " + LOG_FILE + " cannot be written; continuing without logging.");
+        }
         int exitCode = new Launcher(System.out).run(args);
         if (exitCode != Launcher.OK) {
             System.exit(exitCode);

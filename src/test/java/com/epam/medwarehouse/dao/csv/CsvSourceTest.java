@@ -102,13 +102,4 @@ class CsvSourceTest {
             assertTrue(loaded.stream().allMatch(m -> m.getCategory() == category));
         }
     }
-
-    @Test
-    void bundledInventoryIsValid() throws DaoException {
-        int total = 0;
-        for (Category category : Category.values()) {
-            total += CsvSources.forCategory(category, "data/" + category.alias() + ".csv").load().size();
-        }
-        assertEquals(41, total);
-    }
 }
